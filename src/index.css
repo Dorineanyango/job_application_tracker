@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Cabin:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Clean slate with teal accent - Light Mode */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 162 63% 41%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 20% 95%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 160 10% 94%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 168 50% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 10% 90%;
+    --input: 160 10% 90%;
+    --ring: 162 63% 41%;
+    --radius: 0.75rem;
+    --success: 162 63% 41%;
+    --warning: 25 95% 53%;
+    --brand-teal: 162 63% 41%;
+    --brand-ink: 0 0% 12%;
+  }
+
+  .dark {
+    /* Dark mode - charcoal with teal accent */
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 162 63% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 15% 18%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 160 10% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 168 50% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 10% 20%;
+    --input: 160 10% 20%;
+    --ring: 162 63% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-family: "Space Grotesk", "Cabin", system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: hsl(var(--background));
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(
+      135deg,
+      hsl(162 63% 41%) 0%,
+      hsl(162 63% 35%) 100%
+    );
+  }
+  .gradient-success {
+    background: linear-gradient(
+      135deg,
+      hsl(162 63% 41%) 0%,
+      hsl(162 50% 45%) 100%
+    );
+  }
+  .gradient-card {
+    background: hsl(var(--card));
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10 hover:border-primary/30;
+  }
+  .paper-surface {
+    background: hsl(var(--card));
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+    border-radius: 0.75rem;
+  }
+  .canvas-background {
+    background: hsl(var(--background));
+  }
+  .status-badge {
+    @apply px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200;
+  }
+  .underline-link {
+    position: relative;
+  }
+  .underline-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: hsl(var(--primary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease;
+  }
+  .underline-link:hover::after,
+  .underline-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Modern glass effect for cards */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50;
+  }
+
+  /* Smooth focus states */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
